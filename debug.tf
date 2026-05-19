@@ -36,8 +36,9 @@ resource "local_file" "tls_cert_pem_file" {
 # DEBUG: Save kube config file
 
 module "gke_auth" {
-  count        = var.debug_flag ? 1 : 0 
+  count        = var.debug_flag ? 1 : 0
   source       = "terraform-google-modules/kubernetes-engine/google//modules/auth"
+  version      = "26.1.1" # pinned to match the gke module to keep google provider constraints aligned
   project_id   = var.project_id
   cluster_name = module.gke.name
   location     = module.gke.location
