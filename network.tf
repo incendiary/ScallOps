@@ -2,6 +2,7 @@
 
 module "gcp-network" {
   source       = "terraform-google-modules/network/google"
+  version      = "~> 6.0" # pinned to keep google provider constraints compatible with gke module (< 5.0.0)
   project_id   = var.project_id
   network_name = "${var.infra_name}-offensive-pipeline-vpc"
 
