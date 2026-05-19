@@ -1,0 +1,27 @@
+name: Terraform Validate
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  validate:
+    name: terraform init + validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.5"
+
+      - name: terraform init (backend disabled)
+        # -backend=false skips remote state initialisation so the job can run
+        # without GCP credentials.  Provider plugins are still downloaded and
+        # the configuration is fully parsed by the validate step.
+        run: terraform init -backend=false
+
+      - name: terraform validate
+        run: terraform validate
